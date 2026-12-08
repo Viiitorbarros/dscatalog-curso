@@ -2,9 +2,7 @@ package com.vitorbarros.dscatalog.repository;
 
 
 import com.vitorbarros.dscatalog.Factory.Factory;
-import com.vitorbarros.dscatalog.exeptions.ResourceNotFoundException;
 import com.vitorbarros.dscatalog.models.Product;
-import org.assertj.core.api.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

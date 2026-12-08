@@ -30,7 +30,7 @@ public class Category {
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private Instant updateAt;
 
-    @ManyToMany(mappedBy = " categories")
+    @ManyToMany(mappedBy = "categories")
     private Set<Product> products = new HashSet<>();
 
     //Constructor vazio

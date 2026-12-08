@@ -10,7 +10,6 @@ import com.vitorbarros.dscatalog.models.Product;
 import com.vitorbarros.dscatalog.repository.CategoryRepository;
 import com.vitorbarros.dscatalog.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +26,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import tools.jackson.databind.cfg.ContextAttributes;
 
 import java.util.List;
 import java.util.Optional;

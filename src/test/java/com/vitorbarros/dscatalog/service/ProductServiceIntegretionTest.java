@@ -3,7 +3,6 @@ package com.vitorbarros.dscatalog.service;
 
 import com.vitorbarros.dscatalog.dto.ProductDTO;
 import com.vitorbarros.dscatalog.exeptions.ResourceNotFoundException;
-import com.vitorbarros.dscatalog.models.Product;
 import com.vitorbarros.dscatalog.repository.ProductRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,10 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.lang.module.ResolutionException;
 
 @SpringBootTest
 @Transactional
