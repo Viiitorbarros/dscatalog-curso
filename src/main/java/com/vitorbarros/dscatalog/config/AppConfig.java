@@ -8,10 +8,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 public class AppConfig {
 
 
-    //@Bean
-    //public BCryptPasswordEncoder encoder(){
-        //return new BCryptPasswordEncoder();
-   // }
+    @Bean
+    public BCryptPasswordEncoder encoder(){
+        return new BCryptPasswordEncoder();
+   }
 
 
 }
