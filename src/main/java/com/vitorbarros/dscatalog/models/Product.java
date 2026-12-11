@@ -1,6 +1,10 @@
 package com.vitorbarros.dscatalog.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 
 import java.time.Instant;
@@ -16,14 +20,17 @@ public class Product {
     @Id
     @GeneratedValue(strategy =  GenerationType.IDENTITY)
     private Long id;
+    @Size(min = 5, max = 60 , message = "Campo entre 5 e 60 Caractere")
+    @NotBlank(message = "Campo Obrigatório")
     private String name;
     @Column(columnDefinition = "TEXT")
     private  String description;
+    @Positive
     private Double price;
     private String imgUrl;
 
 
-
+    @PastOrPresent
     private Instant date;
 
     @ManyToMany

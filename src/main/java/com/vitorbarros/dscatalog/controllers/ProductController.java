@@ -2,10 +2,9 @@ package com.vitorbarros.dscatalog.controllers;
 
 import com.vitorbarros.dscatalog.dto.ProductDTO;
 import com.vitorbarros.dscatalog.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -40,7 +39,7 @@ public class ProductController {
 
 
     @PostMapping
-    public  ResponseEntity<ProductDTO> save(@RequestBody ProductDTO ProductDTO){
+    public  ResponseEntity<ProductDTO> save(@Valid @RequestBody ProductDTO ProductDTO){
 
         ProductDTO = productService.save(ProductDTO).getBody();
 
@@ -55,7 +54,7 @@ public class ProductController {
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<ProductDTO> update(@PathVariable Long id, @RequestBody ProductDTO productDTO){
+    public ResponseEntity<ProductDTO> update(@PathVariable Long id,@Valid @RequestBody ProductDTO productDTO){
 
         productDTO = productService.update(id,productDTO);
 

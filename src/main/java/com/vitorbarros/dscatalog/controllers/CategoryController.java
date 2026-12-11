@@ -3,6 +3,7 @@ package com.vitorbarros.dscatalog.controllers;
 import com.vitorbarros.dscatalog.models.Category;
 import com.vitorbarros.dscatalog.service.CategoryService;
 import com.vitorbarros.dscatalog.dto.CategoryDTO;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -42,7 +43,7 @@ public class CategoryController {
 
 
     @PostMapping
-    public  ResponseEntity<CategoryDTO> save(@RequestBody CategoryDTO categoryDTO){
+    public  ResponseEntity<CategoryDTO> save(@Valid @RequestBody CategoryDTO categoryDTO){
 
         categoryDTO = categoryService.save(categoryDTO).getBody();
 
@@ -57,7 +58,7 @@ public class CategoryController {
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody CategoryDTO categoryDTO){
+    public ResponseEntity<CategoryDTO> update(@PathVariable Long id,@Valid @RequestBody CategoryDTO categoryDTO){
 
         categoryDTO = categoryService.update(id,categoryDTO);
 
