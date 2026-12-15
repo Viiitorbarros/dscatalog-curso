@@ -2,9 +2,11 @@ package com.vitorbarros.dscatalog.exeptions;
 
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -14,10 +16,10 @@ import java.time.Instant;
 public class ResourceExeptionHendler {
 
    @ExceptionHandler(ResourceNotFoundException.class)
-   public ResponseEntity<StandardExeption> entityNotFound(ResourceNotFoundException e , HttpServletRequest request){
+   public ResponseEntity<StandardException> entityNotFound(ResourceNotFoundException e , HttpServletRequest request){
     HttpStatus status = HttpStatus.NOT_FOUND;
 
-    StandardExeption err = new StandardExeption();
+    StandardException err = new StandardException();
 
     err.setTimestamp(Instant.now());
     err.setStatus(status.value());
@@ -30,10 +32,10 @@ public class ResourceExeptionHendler {
 
 
     @ExceptionHandler(DatabaseException.class)
-    public ResponseEntity<StandardExeption> databaseException(DatabaseException e , HttpServletRequest request){
+    public ResponseEntity<StandardException> databaseException(DatabaseException e , HttpServletRequest request){
         HttpStatus status = HttpStatus.BAD_REQUEST;
 
-        StandardExeption err = new StandardExeption();
+        StandardException err = new StandardException();
 
         err.setTimestamp(Instant.now());
         err.setStatus(status.value());
@@ -45,20 +47,21 @@ public class ResourceExeptionHendler {
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<StandardExeption> constraintViolationException(ConstraintViolationException e, HttpServletRequest request){
+    public ResponseEntity<ValidationError> constraintViolationException(ConstraintViolationException e, HttpServletRequest request){
 
         HttpStatus status = HttpStatus.BAD_REQUEST;
 
-        StandardExeption err = new StandardExeption();
+        ValidationError err = new ValidationError();
 
         err.setTimestamp(Instant.now());
         err.setStatus(status.value());
         err.setError("Constraint violation");
-        err.setMenssagem(e.getConstraintViolations()
-                        .iterator()
-                        .next()
-                        .getMessage());
+        err.setMenssagem(e.getMessage());
         err.setPath(request.getRequestURI());
+
+        for(ConstraintViolation f : e.getConstraintViolations() ) {
+            err.addError(f.getPropertyPath().toString(), f.getMessage());
+        }
 
         return ResponseEntity.status(status).body(err);
 

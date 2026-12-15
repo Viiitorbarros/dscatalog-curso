@@ -25,7 +25,7 @@ public class Product {
     private String name;
     @Column(columnDefinition = "TEXT")
     private  String description;
-    @Positive
+    @Positive(message = "price deve ser maior que 0")
     private Double price;
     private String imgUrl;
 

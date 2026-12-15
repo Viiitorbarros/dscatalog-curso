@@ -7,7 +7,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @Setter
 @Getter
-public class StandardExeption {
+public class StandardException {
 
     private Instant timestamp;
     private Integer status;

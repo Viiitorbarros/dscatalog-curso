@@ -2,6 +2,8 @@ package com.vitorbarros.dscatalog.dto;
 
 import com.vitorbarros.dscatalog.models.User;
 import jakarta.persistence.Entity;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -9,10 +11,13 @@ import java.util.Set;
 public class UserDTO {
 
     private Long id;
+    @NotBlank(message = "Campo Obrigatório")
     private String firstName;
+    @NotBlank(message = "Campo Obrigatório")
     private String lastName;
+    @Email(message = "Email Invalido")
     private String email;
-    private String password;
+
 
     Set<RoleDTO> roles = new HashSet<>();
 
@@ -58,17 +63,11 @@ public class UserDTO {
         return email;
     }
 
-    public String getPassword() {
-        return password;
-    }
 
     public Set<RoleDTO> getRoles() {
         return roles;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
 
     public void setEmail(String email) {
         this.email = email;
