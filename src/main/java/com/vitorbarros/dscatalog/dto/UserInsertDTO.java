@@ -1,7 +1,10 @@
 package com.vitorbarros.dscatalog.dto;
 
 import com.vitorbarros.dscatalog.models.User;
+import com.vitorbarros.dscatalog.service.UserInsertValid;
 
+
+@UserInsertValid
 public class UserInsertDTO  extends  UserDTO{
 
     private String passoword;

@@ -4,6 +4,7 @@ package com.vitorbarros.dscatalog.controllers;
 import com.vitorbarros.dscatalog.dto.UserDTO;
 import com.vitorbarros.dscatalog.dto.UserInsertDTO;
 import com.vitorbarros.dscatalog.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +41,7 @@ public class UserController {
 
 
     @PostMapping
-    public  ResponseEntity<UserDTO> save(@RequestBody UserInsertDTO userInsertDTO){
+    public  ResponseEntity<UserDTO> save(@Valid @RequestBody UserInsertDTO userInsertDTO){
 
         UserDTO userDTO = userService.save(userInsertDTO).getBody();
 

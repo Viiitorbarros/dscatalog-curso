@@ -1,9 +1,6 @@
 package com.vitorbarros.dscatalog.service;
 
-import com.vitorbarros.dscatalog.dto.CategoryDTO;
-import com.vitorbarros.dscatalog.dto.ProductDTO;
-import com.vitorbarros.dscatalog.dto.RoleDTO;
-import com.vitorbarros.dscatalog.dto.UserDTO;
+import com.vitorbarros.dscatalog.dto.*;
 import com.vitorbarros.dscatalog.exeptions.DatabaseException;
 import com.vitorbarros.dscatalog.exeptions.ResourceNotFoundException;
 import com.vitorbarros.dscatalog.models.Category;
@@ -66,11 +63,14 @@ public class UserService {
    }
 
    @Transactional
-   public ResponseEntity <UserDTO> save (UserDTO userDTO){
+   public ResponseEntity <UserDTO> save (UserInsertDTO userDTO){
 
 
         User entity = new User();
         copyDtotoEnity(userDTO, entity);
+
+        entity.setPassword(encoder.encode(userDTO.getPassoword()));
+
         userRepository.save(entity);
 
         UserDTO dto = new UserDTO(entity);
@@ -115,7 +115,6 @@ public class UserService {
         entity.setLastName(userDTO.getLastName());
         entity.setEmail(userDTO.getEmail());
 
-        entity.setPassword(encoder.encode(userDTO.getPassword()));
 
         entity.getRoles().clear();
 

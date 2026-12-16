@@ -2,11 +2,13 @@ package com.vitorbarros.dscatalog.dto;
 
 import com.vitorbarros.dscatalog.models.User;
 import jakarta.persistence.Entity;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 import java.util.HashSet;
 import java.util.Set;
+
 
 public class UserDTO {
 

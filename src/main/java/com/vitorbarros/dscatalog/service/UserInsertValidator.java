@@ -3,6 +3,7 @@ package com.vitorbarros.dscatalog.service;
 
 import com.vitorbarros.dscatalog.dto.UserInsertDTO;
 import com.vitorbarros.dscatalog.exeptions.FieldMessage;
+import com.vitorbarros.dscatalog.models.User;
 import com.vitorbarros.dscatalog.repository.UserRepository;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -25,10 +26,13 @@ public class UserInsertValidator implements ConstraintValidator<UserInsertValid,
 
     @Override
     public boolean isValid(UserInsertDTO dto, ConstraintValidatorContext context) {
-
+        System.out.println("ENTROU NO VALIDATOR");
         List<FieldMessage> list = new ArrayList<>();
 
-        if(userRepository.findByEmail(dto.getEmail()) != null){
+        User user = userRepository.findByEmail(dto.getEmail());
+
+        if(user != null){
+            System.out.println("EMAIL JA CADASTRADO");
             list.add(new FieldMessage("Email","Email ja Cadastrado"));
         }
 
