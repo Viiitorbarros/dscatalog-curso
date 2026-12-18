@@ -12,6 +12,7 @@ import com.vitorbarros.dscatalog.models.User;
 import com.vitorbarros.dscatalog.repository.RoleRepository;
 import com.vitorbarros.dscatalog.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -81,7 +82,7 @@ public class UserService {
 
 
    @Transactional
-   public  UserDTO update(Long id, UserDTO userDTO){
+   public  UserDTO update(Long id, UserUpdateDTO userDTO){
 
         try {
             User entity = userRepository.getReferenceById(id);

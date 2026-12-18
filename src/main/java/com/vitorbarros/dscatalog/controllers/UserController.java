@@ -3,6 +3,7 @@ package com.vitorbarros.dscatalog.controllers;
 
 import com.vitorbarros.dscatalog.dto.UserDTO;
 import com.vitorbarros.dscatalog.dto.UserInsertDTO;
+import com.vitorbarros.dscatalog.dto.UserUpdateDTO;
 import com.vitorbarros.dscatalog.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -56,11 +57,11 @@ public class UserController {
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<UserDTO> update(@PathVariable Long id, @RequestBody UserDTO userDTO){
+    public ResponseEntity<UserDTO> update(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO userDTO){
 
-        userDTO = userService.update(id,userDTO);
+        UserDTO userUpateDTO = userService.update(id,userDTO);
 
-        return ResponseEntity.ok().body(userDTO);
+        return ResponseEntity.ok().body(userUpateDTO);
 
     }
 
